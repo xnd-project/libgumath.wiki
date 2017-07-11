@@ -30,7 +30,7 @@ should produce an array of size=15 (one less than the input), containing `1`.
 
 The function call needs to do the following:
 * match the input value-type with a registered kernel type (`float`)
-* compute the output shape from the input shape and the shape of the gufunc
+* compute the output shape from the input shape and the shape of the stencil
 * create an iterator able to loop over all elements and call the kernel for each.
 
 These are the involved types:
@@ -45,3 +45,4 @@ And here is the associated workflow:
 
 * The above actually uses Python 3 type annotation to add the signature to the stencil definition. This could be done using strings only, or - as in the above case - Python expressions.
 * While the above case defines a stencil, the workflow for a gufunc would actually be the same. The only difference is in the shape matching / generation, as well as in the type of iterator that is being generated.
+* All the individual objects including the iterator and the kernel, need to be accessible with a C API, so they can be shared across language boundaries (e.g. Numba).
