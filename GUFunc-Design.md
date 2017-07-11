@@ -40,3 +40,8 @@ These are the involved types:
 And here is the associated workflow:
 
 ![data flow](images/flow.png)
+
+## Notes
+
+* The above actually uses Python 3 type annotation to add the signature to the stencil definition. This could be done using strings only, or - as in the above case - Python expressions.
+* While the above case defines a stencil, the workflow for a gufunc would actually be the same. The only difference is in the shape matching / generation, as well as in the type of iterator that is being generated.
