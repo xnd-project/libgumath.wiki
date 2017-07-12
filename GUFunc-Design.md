@@ -11,7 +11,7 @@ Let's consider the following example of a stencil operation:
 ```python
 @stencil
 def diff(a:float*2) -> float:
-    """Perform a simple difference operation using a point and its left neighbour."""
+    """Perform a simple difference operation using a point and its neighbour."""
     return a[1]-a[0]
 ```
 
