@@ -41,6 +41,11 @@ And here is the associated workflow:
 
 ![data flow](images/flow.png)
 
+## Steps
+* the function (name) and data (type, shape, data) are discovered from the call
+* the kernel is located based on the input's type
+* the iterator is constructed using the outer and inner shapes (the `stencil` decorator produces a different iterator than the `gufunc` decorator, everything else remaining the same.
+
 ## Notes
 
 * The above actually uses Python 3 type annotation to add the signature to the stencil definition. This could be done using strings only, or - as in the above case - Python expressions.
